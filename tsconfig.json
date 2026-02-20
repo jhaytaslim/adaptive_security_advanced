@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "baseUrl": ".",
+    "paths": {
+      "@adaptive/crypto-core": ["packages/crypto-core/src/index.ts"],
+      "@adaptive/crypto-core/*": ["packages/crypto-core/src/*"],
+      "@adaptive/benchmarks": ["packages/benchmarks/src/index.ts"],
+      "@adaptive/benchmarks/*": ["packages/benchmarks/src/*"],
+      "@adaptive/pqc-bridge": ["packages/pqc-bridge/src/index.ts"]
+    },
+    "noEmit": true,
+    "skipLibCheck": true
+  }
+}

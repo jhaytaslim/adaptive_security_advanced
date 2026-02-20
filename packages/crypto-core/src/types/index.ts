@@ -1,0 +1,1 @@
+export type DeviceProfile = "low_power" | "standard" | "high_security";

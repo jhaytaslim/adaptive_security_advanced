@@ -1,0 +1,32 @@
+{
+  "name": "@adaptive/benchmarks",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./web": {
+      "types": "./dist/web/index.d.ts",
+      "default": "./dist/web/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts src/web/index.ts --format esm --clean --dts"
+  },
+  "dependencies": {
+    "@adaptive/crypto-core": "workspace:*",
+    "@adaptive/pqc-bridge": "workspace:*",
+    "@noble/curves": "^2.0.1",
+    "@noble/post-quantum": "^0.5.4"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "ts-node": "^10.9.2",
+    "@types/node": "^22.10.0"
+  }
+}

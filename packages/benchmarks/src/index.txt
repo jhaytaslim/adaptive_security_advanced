@@ -1,0 +1,31 @@
+import { performance } from "perf_hooks";
+import * as os from "os";
+import { ml_kem768 } from "@noble/post-quantum/ml-kem.js";
+// Compare to secp256k1
+import { secp256k1 } from "@noble/curves/secp256k1.js";
+import type { DeviceProfile } from "@adaptive/crypto-core/server";
+import { generateClientKeys } from "@adaptive/crypto-core/client";
+import { selectCrypto } from "@adaptive/crypto-core/lib";
+
+export async function benchmarkKeyGen(profile: DeviceProfile) {
+  const startTime = performance.now();
+  const startCpu = process.cpuUsage();
+  generateClientKeys();
+  const config = selectCrypto(profile);
+  if (config.pqc) {
+    ml_kem768.keygen();
+  }
+  const time = performance.now() - startTime;
+  const cpu = process.cpuUsage(startCpu).user / 1000;
+  return { time, cpu }; // Proxy for energy
+}
+
+export function simulateSecurityTests() {
+  return { subgroup: true, replay: true, dlpResistance: "high" }; // Enhanced sim
+}
+
+export function benchmarkSecp() {
+  const start = performance.now();
+  secp256k1.utils.randomSecretKey();
+  return performance.now() - start;
+}
